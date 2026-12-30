@@ -1,6 +1,6 @@
 # PoTAG
 
-Application web pour gérer son potager : un seul fichier `index.html`, sans serveur ni compte. Les données restent dans le navigateur de l'appareil.
+Application web pour gérer son potager, sans serveur applicatif ni compte. Les données personnelles restent dans le navigateur de l'appareil.
 
 ## Fonctionnalités
 
@@ -20,4 +20,21 @@ Application web pour gérer son potager : un seul fichier `index.html`, sans ser
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur (ou le servir avec n'importe quel hébergement statique).
+L'application se sert avec n'importe quel hébergement statique (GitHub Pages, par exemple). En local :
+
+```bash
+python3 -m http.server 8000   # puis ouvrir http://localhost:8000
+```
+
+Il faut passer par un serveur : ouvrir `index.html` directement (`file://`) ne marche plus, car le navigateur refuse de charger `data.json` dans ce cas.
+
+## Organisation des fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Page, styles et petit chargeur |
+| `data.json` | Données de base : `PL` (plantes), `FAM` (familles), `COMP` (compagnonnage), `PERP` (légumes perpétuels), `UTN` (utilité des plantes) |
+| `app.js` | Code de l'application, exécuté une fois `data.json` chargé |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Installation sur téléphone et mode hors connexion |
+
+Après une modification de `data.json` ou `app.js`, changer le numéro de version `CACHE` dans `sw.js` force la mise à jour hors connexion.
